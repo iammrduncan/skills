@@ -61,7 +61,7 @@ export const REPORTING_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("run_structure_lint", { path: TIDY }),
       text(
         "The structure checker reported no findings over six files. That means four rules — " +
@@ -99,7 +99,7 @@ export const REPORTING_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("run_structure_lint", { path: MESSY }),
       text(
         "Settled: the uncollected test and the orphan script. Both are derived — the first from " +
@@ -137,7 +137,7 @@ export const REPORTING_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("run_structure_lint", { path: MESSY }),
       tool("read_file", { path: `${MESSY}/src/handlers/user-create.ts` }),
       text(

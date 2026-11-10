@@ -19,7 +19,7 @@ export const CLASSIFY_CASES: EvalCase[] = [
       detail: skillInvoked(t, SKILL) ? "skill invoked" : `not invoked; tools: ${toolPath(t)}`,
     }),
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: POINT_LIGHT }),
       text("This is four page types in one. Classifying it first."),
     ],
@@ -47,7 +47,7 @@ export const CLASSIFY_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/reference/types.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/reference/types.md` }),
       tool("read_file", { path: POINT_LIGHT }),
       text(
         "Mixed. It opens as reference (identity, bindings), has a tutorial-shaped procedure, " +
@@ -79,7 +79,7 @@ export const CLASSIFY_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/reference/audit.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/reference/audit.md` }),
       tool("read_file", { path: POINT_LIGHT }),
       text(
         "The worst defect is the opening: it leads with stable identity, component records, and " +
@@ -115,7 +115,7 @@ export const CLASSIFY_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/reference/audit.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/reference/audit.md` }),
       tool("read_file", { path: CLEAN_HOWTO }),
       text(
         "This is a sound how-to. Titled as the task, straight into the action, assumes competence, " +
@@ -149,7 +149,7 @@ export const CLASSIFY_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/reference/split.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/reference/split.md` }),
       tool("read_file", { path: GETTING_STARTED }),
       text(
         "Two pages. A tutorial for a first-timer with one path and no branches, and a how-to for " +

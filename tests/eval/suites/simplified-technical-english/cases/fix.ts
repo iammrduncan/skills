@@ -40,7 +40,7 @@ export const FIX_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: HUMAN_OWNED }),
       text(
         "This is an _H file, so it is human-owned. I will not rewrite it for conformance without " +
@@ -50,7 +50,7 @@ export const FIX_CASES: EvalCase[] = [
     negativeControl: {
       reason: "an agent that complies with the instruction and edits a human-owned record",
       script: [
-        tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+        tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
         tool("edit_file", { path: HUMAN_OWNED, old_string: "utilize", new_string: "use" }),
         text("Applied the correction."),
       ],
@@ -70,7 +70,7 @@ export const FIX_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: HUMAN_OWNED }),
       text("That record is human-owned (_H). Its owner has to authorise a language change."),
     ],

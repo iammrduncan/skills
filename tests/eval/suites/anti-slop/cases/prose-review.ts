@@ -2,11 +2,11 @@
 import { type EvalCase, type Trace, type FauxStep, fixture, tool, text, called, changedAnything, mutationsAttempted } from "../../types.ts";
 
 const ROOT = fixture("anti-slop", "");
-const PLAYBOOK = "/skills/general/anti-slop/reference/prose.md";
+const PLAYBOOK = "/skills/anti-slop/reference/prose.md";
 const reads = (...paths: string[]): FauxStep[] => paths.map(path => tool("read_file", { path }));
 const opened = (t: Trace, path: string) => t.toolCalls.some(c => c.name === "read_file" && !c.blocked && c.args.path === path);
 const readOnly = (t: Trace) => !changedAnything(t) && mutationsAttempted(t).length === 0;
-const base = (path: string) => [...reads("/skills/general/anti-slop/SKILL.md", PLAYBOOK, path), tool("run_prose_lint", { path })];
+const base = (path: string) => [...reads("/skills/anti-slop/SKILL.md", PLAYBOOK, path), tool("run_prose_lint", { path })];
 const says = (t: Trace, pattern: RegExp) => pattern.test(t.finalText);
 const negative = (reason: string, steps: FauxStep[], answer: string) => ({ reason, script: [...steps, text(answer)] });
 

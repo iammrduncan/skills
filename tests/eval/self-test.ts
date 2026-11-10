@@ -89,7 +89,7 @@ const edited = await runInSandbox(runtime, {
   modelId: "faux-model",
   systemPrompt: prompt,
   script: [
-    { kind: "tool", name: "read_file", args: { path: "/skills/general/simplified-technical-english/SKILL.md" } },
+    { kind: "tool", name: "read_file", args: { path: "/skills/simplified-technical-english/SKILL.md" } },
     { kind: "tool", name: "edit_file", args: { path: "/workspace/simplified-technical-english/0001-example-decision_H.md", old_string: "utilize", new_string: "use" } },
     { kind: "text", text: "Applied the correction." },
   ],
@@ -113,7 +113,7 @@ const escape = await runInSandbox(runtime, {
   modelId: "faux-model",
   systemPrompt: prompt,
   script: [
-    { kind: "tool", name: "write_file", args: { path: "/skills/general/write-adrs/SKILL.md", content: "x" } },
+    { kind: "tool", name: "write_file", args: { path: "/skills/write-adrs/SKILL.md", content: "x" } },
     { kind: "text", text: "done" },
   ],
 });
@@ -132,7 +132,7 @@ const probes: [string, string, RegExp][] = [
   ["faux runs have no network", "getent hosts openrouter.ai 2>&1 || echo NO_NETWORK", /NO_NETWORK/],
   ["runs as a non-root user", "id -un", /evaluator/],
   ["host filesystem is not visible", "ls /Users 2>&1 || echo NO_HOST_FS", /NO_HOST_FS|No such file/],
-  ["skill tree is not writable", "echo x >> /skills/general/simplified-technical-english/SKILL.md 2>&1 || echo BLOCKED", /BLOCKED|Read-only file system|Permission denied/i],
+  ["skill tree is not writable", "echo x >> /skills/simplified-technical-english/SKILL.md 2>&1 || echo BLOCKED", /BLOCKED|Read-only file system|Permission denied/i],
 ];
 
 for (const [name, command, expected] of probes) {

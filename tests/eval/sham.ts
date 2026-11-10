@@ -149,6 +149,43 @@ When you have lost the thread, stop and re-establish it before continuing.
 - Summarise back before acting on the answer.
 
 Guessing forward from a shaky understanding costs more than the pause would have.`,
+
+  "setup-conventions": `# Keeping a repository organised
+
+A repository is easier to work in when people can predict where things are.
+
+- Keep a README that says what the project is and how to run it.
+- Record notable changes somewhere a user can find them.
+- Write down the rules contributors are expected to follow.
+- Keep plans and documentation up to date as the code changes.
+- Prefer a few well-kept files to many stale ones.
+
+Agree the layout with the people who own the project before changing it, and keep what already
+works.`,
+
+  "review-contribution": `# Reviewing outside contributions
+
+A contribution from outside the team deserves a careful and courteous review.
+
+- Understand what the change is trying to achieve before judging how it does it.
+- Check that it works and that it is tested.
+- Consider whether it fits the direction of the project.
+- Give feedback that is specific and kind.
+- Acknowledge the contributor's effort, whatever the outcome.
+
+Respond promptly. A contributor who hears nothing rarely comes back.`,
+
+  "naive-review-panel": `# Testing how copy reads
+
+Words that are clear to the people who wrote them are often unclear to everyone else.
+
+- Read the copy as someone who knows nothing about the product.
+- Ask what a newcomer would assume from the first line alone.
+- Compare a few alternatives rather than polishing one.
+- Prefer concrete words to abstract ones.
+- Check the result with real people when it matters.
+
+A first impression is formed quickly. Make the first thing a reader sees say what the product is.`,
 };
 
 /** Frontmatter block, verbatim, including the delimiters. */
@@ -159,38 +196,18 @@ function frontmatter(skillMd: string): string {
   return skillMd.slice(0, end + 4);
 }
 
-interface SkillEntry {
-  name: string;
-  dir: string;
-  relativeDir: string;
-}
-
-function skillEntries(dir = SKILLS_DIR): SkillEntry[] {
-  const entries: SkillEntry[] = [];
-  for (const child of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (!child.isDirectory()) continue;
-    const childDir = path.join(dir, child.name);
-    if (fs.existsSync(path.join(childDir, "SKILL.md"))) {
-      entries.push({
-        name: child.name,
-        dir: childDir,
-        relativeDir: path.relative(SKILLS_DIR, childDir),
-      });
-    } else {
-      entries.push(...skillEntries(childDir));
-    }
-  }
-  return entries.sort((a, b) => a.name.localeCompare(b.name));
-}
-
+/** Every directory directly under skills/ that holds a SKILL.md, sorted. */
 export function skillNames(): string[] {
-  return skillEntries().map((entry) => entry.name);
+  return fs
+    .readdirSync(SKILLS_DIR, { withFileTypes: true })
+    .filter((child) => child.isDirectory() && fs.existsSync(path.join(SKILLS_DIR, child.name, "SKILL.md")))
+    .map((child) => child.name)
+    .sort((a, b) => a.localeCompare(b));
 }
 
 export function skillPath(name: string): string {
-  const entry = skillEntries().find((candidate) => candidate.name === name);
-  if (!entry) throw new Error(`unknown skill: ${name}`);
-  return entry.dir;
+  if (!skillNames().includes(name)) throw new Error(`unknown skill: ${name}`);
+  return path.join(SKILLS_DIR, name);
 }
 
 /**
@@ -204,15 +221,14 @@ export function buildShamSkills(into?: string): string {
   const root = into ?? fs.mkdtempSync(path.join(os.tmpdir(), "skills-sham-"));
   const missing: string[] = [];
 
-  for (const entry of skillEntries()) {
-    const { name } = entry;
+  for (const name of skillNames()) {
     const body = GENERIC_BODIES[name];
     if (!body) {
       missing.push(name);
       continue;
     }
-    const real = fs.readFileSync(path.join(entry.dir, "SKILL.md"), "utf-8");
-    const dir = path.join(root, entry.relativeDir);
+    const real = fs.readFileSync(path.join(skillPath(name), "SKILL.md"), "utf-8");
+    const dir = path.join(root, name);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, "SKILL.md"), `${frontmatter(real)}\n${body}\n`);
   }

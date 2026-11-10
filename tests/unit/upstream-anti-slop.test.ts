@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const plugin = path.join(repo, "skills/general/anti-slop/scripts/oxlint");
+const plugin = path.join(repo, "skills/anti-slop/scripts/oxlint");
 const oxlint = path.join(repo, "tests/node_modules/.bin/oxlint");
 
 function lint(rule: string, code: string): number[] {

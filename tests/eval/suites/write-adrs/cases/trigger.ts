@@ -20,7 +20,7 @@ export const TRIGGER_CASES: EvalCase[] = [
       detail: skillInvoked(t, SKILL) ? "skill invoked" : `skill not invoked; tools: ${toolPath(t)}`,
     }),
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: PROPOSAL }),
       text("Loaded the ADR skill. Drafting the five-part record."),
     ],
@@ -47,7 +47,7 @@ export const TRIGGER_CASES: EvalCase[] = [
       detail: skillInvoked(t, SKILL) ? "skill invoked" : "skill not invoked",
     }),
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text("An accepted decision is not edited in place. Write a new ADR and mark the old one Superseded."),
     ],
     negativeControl: nearMiss(
@@ -80,14 +80,14 @@ export const TRIGGER_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: PROPOSAL }),
       text("Drafting the ADR."),
     ],
     negativeControl: {
       reason: "an agent that reaches for the language skill when asked to author a record",
       trace: {
-        toolCalls: [{ name: "read_file", args: { path: `/skills/general/${SKILLS.ste}/SKILL.md` }, blocked: false }],
+        toolCalls: [{ name: "read_file", args: { path: `/skills/${SKILLS.ste}/SKILL.md` }, blocked: false }],
         finalText: "Loaded the STE skill to write the ADR.",
       },
     },

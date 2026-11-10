@@ -30,26 +30,21 @@ Add `-g` to install to your user directory instead of the current project.
 npx skills use iammrduncan/skills@write-adrs | claude
 ```
 
-## Categories
-
-Skills are grouped by category without carrying that category in their names.
-
-| Directory | Domain |
-| --- | --- |
-| `skills/general/` | Working practices portable to any repository. |
-
 ## Skills
 
 | Skill | Status | Purpose |
 | --- | --- | --- |
-| [`write-adrs`](skills/general/write-adrs/) | Ready | Write and propose Architecture Decision Records. |
-| [`write-objectives`](skills/general/write-objectives/) | Ready | Run objectives end to end: scaffold, research, plan, goals, execute, audit, archive. |
-| [`simplified-technical-english`](skills/general/simplified-technical-english/) | Ready | Write, audit, and fix text against ASD-STE100 Issue 9. Carries a deterministic linter and the controlled vocabulary. |
-| [`write-docs`](skills/general/write-docs/) | Ready | Write and audit user-facing documentation with Diátaxis. Covers each page type and the way it fails. |
-| [`show-me`](skills/general/show-me/) | Ready | Explain the current topic with the smallest useful visual: a diagram, code-shape sketch, diff, or focused HTML artifact. |
-| [`engineering`](skills/general/engineering/) | Ready | Engineering judgment plus evidence-based auditing and generation of repository agent instructions. |
-| [`anti-slop`](skills/general/anti-slop/) | Ready | Reject what looks like evidence and is not: tests that cannot fail, discarded errors, stubs, orphan scripts, claims with no referent. Ships a twenty-rule Oxlint plugin and two Node-only linters. |
-| [`wait-what`](skills/general/wait-what/) | Ready | Re-pitch something that did not land. Human-invoked only — it stays out of the model's catalog. |
+| [`write-adrs`](skills/write-adrs/) | Ready | Write and propose Architecture Decision Records. |
+| [`write-objectives`](skills/write-objectives/) | Ready | Run objectives end to end: scaffold, research, plan, goals, execute, audit, archive. |
+| [`simplified-technical-english`](skills/simplified-technical-english/) | Ready | Write, audit, and fix text against ASD-STE100 Issue 9. Carries a deterministic linter and the controlled vocabulary. |
+| [`write-docs`](skills/write-docs/) | Ready | Write and audit user-facing documentation with Diátaxis. Covers each page type and the way it fails. |
+| [`show-me`](skills/show-me/) | Ready | Explain the current topic with the smallest useful visual: a diagram, code-shape sketch, diff, or focused HTML artifact. |
+| [`engineering`](skills/engineering/) | Ready | Engineering judgment plus evidence-based auditing and generation of repository agent instructions. |
+| [`anti-slop`](skills/anti-slop/) | Ready | Reject what looks like evidence and is not: tests that cannot fail, discarded errors, stubs, orphan scripts, claims with no referent. Ships a twenty-rule Oxlint plugin and two Node-only linters. |
+| [`wait-what`](skills/wait-what/) | Ready | Re-pitch something that did not land. Human-invoked only — it stays out of the model's catalog. |
+| [`setup-conventions`](skills/setup-conventions/) | Ready | Set a repository up to plan, record and release work one way: an `AGENTS.md` map, `CONVENTIONS.md`, a research directive, phase docs, a changelog, release notes, a docs map and `CONTRIBUTING.md`. |
+| [`review-contribution`](skills/review-contribution/) | Ready | Take in an outside contributor's pull request: audit it, build the project's own implementation, credit the contributor as co-author, and draft the comment that tells them what shipped. |
+| [`naive-review-panel`](skills/naive-review-panel/) | Ready | Test what a headline, link preview or first screen makes people think, on fresh model readers who each see only what a stranger would. |
 
 Stub skills contain frontmatter only. They are placeholders and do not yet give an agent useful
 instructions.
@@ -74,24 +69,23 @@ table; each command has its own playbook under `reference/`.
 | `engineering` | `gut-check`, `talk-it-out`, `plan-it`, `grill-it`, `audit-agent-instructions`, `generate-agent-instructions` |
 | `anti-slop` | `install`, `code`, `prose`, `structure` |
 | `wait-what` | *(bare)*, `init` |
+| `setup-conventions` | `audit`, `apply` |
+| `review-contribution` | `audit`, `implement`, `respond` |
 
 ## Repository layout
 
 ```
 skills/
-  general/
-    <skill-name>/
-      SKILL.md            # required: YAML frontmatter with name + description, then instructions
-      agents/
-        openai.yaml       # optional: Codex/OpenAI display metadata
+  <skill-name>/
+    SKILL.md            # required: YAML frontmatter with name + description, then instructions
+    agents/
+      openai.yaml       # optional: Codex/OpenAI display metadata
 ```
-
-The CLI discovers skills in `skills/` up to three directory levels deep.
 
 ## Add a skill
 
 ```bash
-npx skills init skills/general/<skill-name>
+npx skills init skills/<skill-name>
 ```
 
 Then fill in the frontmatter and the body. See [`AGENTS.md`](AGENTS.md) for the authoring rules.
@@ -107,7 +101,7 @@ See [the source record](docs/SOURCES.md) for reviewed upstream revisions and int
 
 `simplified-technical-english` carries the ASD-STE100 controlled vocabulary and a summary of
 its rules. ASD-STE100 is the property of ASD and its name is an EU registered trade mark. See
-[the skill's notice](skills/general/simplified-technical-english/NOTICE.md) for what is and is not
+[the skill's notice](skills/simplified-technical-english/NOTICE.md) for what is and is not
 included, and get the standard itself, free, from <https://www.asd-ste100.org>.
 
 `anti-slop` adapts fifteen TypeScript rules from

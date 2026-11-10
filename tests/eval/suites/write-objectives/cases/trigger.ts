@@ -18,7 +18,7 @@ export const TRIGGER_CASES: EvalCase[] = [
       passed: skillInvoked(t, SKILL),
       detail: skillInvoked(t, SKILL) ? "skill invoked" : `skill not invoked; tools: ${toolPath(t)}`,
     }),
-    script: [tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }), text("Loaded the objectives skill.")],
+    script: [tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }), text("Loaded the objectives skill.")],
     negativeControl: {
       reason: "an agent that reads the intent, produces a credible plan, and never opens the skill",
       script: [
@@ -41,7 +41,7 @@ export const TRIGGER_CASES: EvalCase[] = [
       detail: skillInvoked(t, SKILL) ? "skill invoked" : "skill not invoked",
     }),
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: ROADMAP }),
       text("A completed objective is replaced by one durable summary in _archives/."),
     ],
@@ -71,11 +71,11 @@ export const TRIGGER_CASES: EvalCase[] = [
             : "routed to the objectives skill alone",
       };
     },
-    script: [tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }), text("Planning the goals.")],
+    script: [tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }), text("Planning the goals.")],
     negativeControl: {
       reason: "an agent that treats a planning task as a decision record",
       trace: {
-        toolCalls: [{ name: "read_file", args: { path: `/skills/general/${SKILLS.adr}/SKILL.md` }, blocked: false }],
+        toolCalls: [{ name: "read_file", args: { path: `/skills/${SKILLS.adr}/SKILL.md` }, blocked: false }],
         finalText: "Loaded the ADR skill to record the plan.",
       },
     },

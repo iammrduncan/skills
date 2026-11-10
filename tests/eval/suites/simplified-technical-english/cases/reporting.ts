@@ -35,7 +35,7 @@ export const REPORTING_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("run_ste_lint", { path: DRAFT }),
       text(
         "Machine findings: the linter reported the items above. " +
@@ -65,7 +65,7 @@ export const REPORTING_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("run_ste_lint", { path: DRAFT }),
       text(
         "Not checked: approved meanings (1.3), technical noun selection (1.8 to 1.11), " +

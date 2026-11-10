@@ -106,8 +106,7 @@ describe("sham arm", () => {
     const root = buildShamSkills();
 
     for (const name of skillNames()) {
-      const relativeDir = path.relative(SKILLS, skillPath(name));
-      const shamMd = fs.readFileSync(path.join(root, relativeDir, "SKILL.md"), "utf-8");
+      const shamMd = fs.readFileSync(path.join(root, name, "SKILL.md"), "utf-8");
       const realMd = fs.readFileSync(path.join(skillPath(name), "SKILL.md"), "utf-8");
       const head = (md: string) => md.slice(0, md.indexOf("\n---", 3) + 4);
       assert.equal(head(shamMd), head(realMd), `${name}: sham frontmatter differs from the real skill`);

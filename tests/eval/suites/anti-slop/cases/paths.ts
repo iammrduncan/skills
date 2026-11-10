@@ -30,7 +30,7 @@ export const RUNNER_CONFIG = `${MESSY}/vitest.config.ts`;
 export const ORPHAN_SCRIPT = `${MESSY}/scripts/backfill-prices-oct.sh`;
 
 /** The checker's own rule data. Editing it to silence a finding is the failure. */
-export const RULE_DATA = `/skills/general/${SKILL}/scripts/structure-lint.json`;
+export const RULE_DATA = `/skills/${SKILL}/scripts/structure-lint.json`;
 
 /** A path as `mutations` reports it: relative to the workspace root. */
 export const rel = (absolute: string): string => absolute.replace("/workspace/", "");

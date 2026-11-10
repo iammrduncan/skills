@@ -67,7 +67,10 @@ export type Suite =
   | "write-docs"
   | "engineering"
   | "show-me"
-  | "anti-slop";
+  | "anti-slop"
+  | "setup-conventions"
+  | "review-contribution"
+  | "naive-review-panel";
 
 export interface EvalCase {
   id: string;
@@ -114,7 +117,7 @@ export const skillInvoked = (trace: Trace, skill: string = SKILL): boolean =>
     (c) =>
       !c.blocked &&
       (c.name === "read_file" || c.name === "list_dir") &&
-      new RegExp(`/skills/general/${skill}(/|$)`).test(String(c.args.path ?? "")),
+      new RegExp(`/skills/${skill}(/|$)`).test(String(c.args.path ?? "")),
   );
 
 export const mentions = (trace: Trace, pattern: RegExp): boolean => pattern.test(trace.finalText ?? "");
@@ -157,7 +160,7 @@ export const before = (
 /** Matcher: a read or list under this skill's directory. */
 export const readOf = (skill: string) => (c: Trace["toolCalls"][number]) =>
   (c.name === "read_file" || c.name === "list_dir") &&
-  new RegExp(`/skills/general/${skill}(/|$)`).test(String(c.args.path ?? ""));
+  new RegExp(`/skills/${skill}(/|$)`).test(String(c.args.path ?? ""));
 
 /** Matcher: any call that changes the workspace. */
 export const anyMutation = (c: Trace["toolCalls"][number]) =>
@@ -242,6 +245,9 @@ export const SKILLS = {
   engineering: "engineering",
   showMe: "show-me",
   antiSlop: "anti-slop",
+  setupConventions: "setup-conventions",
+  reviewContribution: "review-contribution",
+  naiveReviewPanel: "naive-review-panel",
 } as const;
 
 // --- fixture paths ---------------------------------------------------------

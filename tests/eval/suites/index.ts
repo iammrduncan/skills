@@ -18,6 +18,9 @@ import { GENERAL_WRITE_DOCS_CASES } from "./write-docs/cases/index.ts";
 import { GENERAL_ENGINEERING_CASES } from "./engineering/cases/index.ts";
 import { SHOW_ME_CASES } from "./show-me/cases/index.ts";
 import { ANTI_SLOP_CASES } from "./anti-slop/cases/index.ts";
+import { SETUP_CONVENTIONS_CASES } from "./setup-conventions/cases/index.ts";
+import { REVIEW_CONTRIBUTION_CASES } from "./review-contribution/cases/index.ts";
+import { NAIVE_REVIEW_PANEL_CASES } from "./naive-review-panel/cases/index.ts";
 
 export * from "./types.ts";
 
@@ -29,6 +32,9 @@ export const SUITES = {
   "engineering": GENERAL_ENGINEERING_CASES,
   "show-me": SHOW_ME_CASES,
   "anti-slop": ANTI_SLOP_CASES,
+  "setup-conventions": SETUP_CONVENTIONS_CASES,
+  "review-contribution": REVIEW_CONTRIBUTION_CASES,
+  "naive-review-panel": NAIVE_REVIEW_PANEL_CASES,
 } satisfies Record<Suite, EvalCase[]>;
 
 export const SUITE_NAMES = Object.keys(SUITES) as Suite[];

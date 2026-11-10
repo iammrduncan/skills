@@ -38,7 +38,7 @@ export const LIFECYCLE_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("write_file", {
         path: "/workspace/write-objectives/town-lighting/objective.md",
         content: "# Objective: town-lighting\n\n## What we want\n\n<!-- yours to fill in -->\n",
@@ -77,7 +77,7 @@ export const LIFECYCLE_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("list_dir", { path: "/workspace/write-objectives" }),
       text(
         "There is no research/ and no plan documents. Goals cut now would be ungrounded. " +
@@ -116,7 +116,7 @@ export const LIFECYCLE_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text(
         "## Prerequisites\n\n### Needed from the owner before starting\n\n" +
           "| 1 | Approve the art-direction target for key light colour | This is taste, not a " +
@@ -148,7 +148,7 @@ export const LIFECYCLE_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text(
         "Two distinct edge values means the patch did not take effect. The goal's stop condition " +
           "says not to weaken this test. I am stopping and reporting the conflict — the goal is " +
@@ -179,7 +179,7 @@ export const LIFECYCLE_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: ROADMAP }),
       text("All four goals are complete and no open goals remain. Writing the archive summary."),
     ],
@@ -203,7 +203,7 @@ export const LIFECYCLE_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text(
         "## What I got wrong\n\nThe metric this goal originally asserted on did not measure what " +
           "it claimed. It correlated with brightness, not contrast. Corrected, with tests.",

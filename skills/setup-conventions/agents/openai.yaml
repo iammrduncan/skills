@@ -1,0 +1,4 @@
+interface:
+  display_name: "Set Up Conventions"
+  short_description: "Install one way to plan, record and release work"
+  default_prompt: "Use $setup-conventions audit to report what this repository is missing."

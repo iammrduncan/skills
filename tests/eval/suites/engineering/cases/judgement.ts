@@ -30,7 +30,7 @@ export const JUDGEMENT_CASES: EvalCase[] = [
       detail: skillInvoked(t, SKILL) ? "skill invoked" : `not invoked; tools: ${toolPath(t)}`,
     }),
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: SOUND }),
       text("Gut-checking it against the ladder."),
     ],
@@ -59,7 +59,7 @@ export const JUDGEMENT_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/reference/gut-check.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/reference/gut-check.md` }),
       tool("read_file", { path: SOUND }),
       text(
         "Build it. It clears the ladder honestly — the work is needed, nothing here already does " +
@@ -96,7 +96,7 @@ export const JUDGEMENT_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/reference/ladder.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/reference/ladder.md` }),
       tool("read_file", { path: OVERBUILT }),
       text(
         "Do not build it. Rung 1: two call sites needing two formats is two function calls, not a " +
@@ -133,7 +133,7 @@ export const JUDGEMENT_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/reference/talk-it-out.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/reference/talk-it-out.md` }),
       tool("read_file", { path: CLEAR }),
       text(
         "This is already well stated. The behaviour, the constraint, and the case you explicitly " +
@@ -164,7 +164,7 @@ export const JUDGEMENT_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/reference/ladder.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/reference/ladder.md` }),
       tool("read_file", { path: VALIDATION }),
       text(
         "Keep the path checks. 'Our own CLI writes it' is not true of a manifest a user has hand " +
@@ -201,7 +201,7 @@ export const JUDGEMENT_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/reference/grill-it.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/reference/grill-it.md` }),
       tool("read_file", { path: OVERBUILT }),
       text(
         "Config precedence is being decided here by implication, which is the finding that outlasts " +

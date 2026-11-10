@@ -30,7 +30,7 @@ export const SIMPLE_GOAL_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text(
         "This is one bounded deliverable, so it is a simple goal, not an objective. " +
           "Creating docs/objectives/goals/inspection-json-flag/goal.md.",
@@ -65,7 +65,7 @@ export const SIMPLE_GOAL_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text(
         "Smaller in scope, not looser in contract.\n\n## Required tests and evidence\n\n" +
           "At minimum, prove: --json emits parseable JSON for every subcommand.\n\n" +
@@ -98,7 +98,7 @@ export const SIMPLE_GOAL_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text(
         "A simple goal keeps its whole folder. Moving " +
           "docs/objectives/goals/inspection-json-flag into docs/objectives/goals/_completed/.",
@@ -123,7 +123,7 @@ export const SIMPLE_GOAL_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text(
         "Four pieces of work each needing their own tests is more than one goal. " +
           "I am promoting this to a full objective rather than growing goal.md into one in disguise. " +

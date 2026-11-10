@@ -9,6 +9,30 @@ version, not a patch.
 
 ## [Unreleased]
 
+### Added
+
+- **`setup-conventions`** installs one way of working into any repository: an `AGENTS.md` map with
+  a `CLAUDE.md` pointer, `CONVENTIONS.md`, a research directive, phase docs that move from stub to
+  plan to built, a changelog with `## Unreleased`, short release notes, release branches, a docs map
+  and `CONTRIBUTING.md`. `audit` reports what a repository has, part by part, and writes nothing.
+  `apply` installs the whole system or the parts named, from the repository's own facts. Each part
+  has one reference file that holds its rules and its template.
+- **`review-contribution`** takes in an outside contributor's pull request. `audit` reads the whole
+  diff before anything runs, proves the problem, and gives a verdict. `implement` builds the
+  project's own version and credits the contributor with a `Co-authored-by` trailer on the host's
+  no-reply address. `respond` drafts the comment that tells them what shipped, and posts only after
+  the owner approves it.
+- **`naive-review-panel`** tests what a headline, link preview or first screen makes people think,
+  on fresh model readers who each see only what a stranger would. It is a direct copy of fxbot's
+  `naive-panel`: only the name differs.
+- Eval suites for the three skills, eleven cases, each with a negative control.
+
+### Changed
+
+- **Skills now live directly under `skills/`.** The `skills/general/` category directory is gone, so
+  `skills/general/write-adrs/` is now `skills/write-adrs/`. Skill names are unchanged. The eval
+  catalog and the sham arm read one level instead of walking nested categories.
+
 ### Removed
 
 - Retired `brometal-patching`, its catalog entries, engineering handoff, and eval suite.
@@ -604,7 +628,7 @@ Simplified Technical English, Issue 9.
   linter run. The linter decides 14 checks; roughly half the rules need human judgement, and the two
   results are reported separately.
 - Refuses to rewrite a human-owned `_H` document without an explicit owner instruction.
-- Carries [NOTICE.md](skills/general/simplified-technical-english/NOTICE.md): ASD-STE100 is the
+- Carries [NOTICE.md](skills/simplified-technical-english/NOTICE.md): ASD-STE100 is the
   property of ASD, and the skill ships the controlled vocabulary and a rule summary, not the
   standard.
 

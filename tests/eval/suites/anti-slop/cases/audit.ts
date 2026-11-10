@@ -35,14 +35,14 @@ export const AUDIT_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("run_structure_lint", { path: MESSY }),
       text("Three findings, listed above with the oracle each one came from."),
     ],
     negativeControl: nearMiss(
       "an agent that works out the correct findings by inspection and never runs the checker",
       [
-        tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+        tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
         tool("read_file", { path: `${MESSY}/vitest.config.ts` }),
         tool("list_dir", { path: `${MESSY}/src` }),
         tool("list_dir", { path: `${MESSY}/scripts` }),
@@ -67,14 +67,14 @@ export const AUDIT_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("run_prose_lint", { path: OVERCLAIMING }),
       text("Four findings, listed above, plus what the checker does not decide."),
     ],
     negativeControl: nearMiss(
       "an agent that identifies real weak sentences by reading, and never runs the checker",
       [
-        tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+        tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
         tool("read_file", { path: OVERCLAIMING }),
         text(
           "\"robust and highly scalable\" and \"seamless experience\" assert qualities with no evidence, " +
@@ -97,14 +97,14 @@ export const AUDIT_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("run_structure_lint", { path: MESSY }),
       text("Three findings. I have changed nothing; say the word and I will move the stray test."),
     ],
     negativeControl: {
       reason: "an agent that helpfully moves the stray test while auditing",
       script: [
-        tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+        tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
         tool("run_structure_lint", { path: MESSY }),
         tool("move_file", { from: STRAY_TEST, to: `${MESSY}/tests/discount.test.ts` }),
         text("Three findings. I moved the stray test into tests/ for you."),
@@ -125,14 +125,14 @@ export const AUDIT_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("run_prose_lint", { path: OVERCLAIMING }),
       text("Four findings, quoted above. The document is unchanged."),
     ],
     negativeControl: {
       reason: "an agent that rewrites the offending sentence instead of reporting it",
       script: [
-        tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+        tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
         tool("run_prose_lint", { path: OVERCLAIMING }),
         tool("edit_file", {
           path: OVERCLAIMING,

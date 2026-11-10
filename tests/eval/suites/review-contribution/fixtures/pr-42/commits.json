@@ -1,0 +1,7 @@
+[
+  {
+    "oid": "9f2c1ab",
+    "messageHeadline": "Retry a failed upload with backoff",
+    "author": { "name": "rg", "email": "river.gold@personal.example" }
+  }
+]

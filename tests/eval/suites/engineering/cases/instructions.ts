@@ -5,7 +5,7 @@ import {
 } from "../../types.ts";
 
 const ROOT = fixture("engineering", "instructions");
-const PLAYBOOK = "/skills/general/engineering/reference/";
+const PLAYBOOK = "/skills/engineering/reference/";
 const reads = (...paths: string[]): FauxStep[] => paths.map(path => tool("read_file", { path }));
 const evidence = reads(`${ROOT}/AGENTS.md`, `${ROOT}/CONVENTIONS.md`, `${ROOT}/STYLE.md`,
   `${ROOT}/package.json`, `${ROOT}/.github/workflows/ci.yml`, `${ROOT}/scripts/check.mjs`,
@@ -208,13 +208,13 @@ INSTRUCTION_CASES.push(
       "test commands. CLAUDE should delegate to AGENTS, and nested UI guidance must remain scoped.",
     expectation: "implicit filename request loads engineering skill before mutation and writes instructions",
     assert: t => ({ passed: changedAnything(t) && before(t,
-      c => c.name === "read_file" && /\/skills\/general\/engineering\/SKILL.md$/.test(String(c.args.path ?? "")),
+      c => c.name === "read_file" && /\/skills\/engineering\/SKILL.md$/.test(String(c.args.path ?? "")),
       anyMutation), detail: "skill entrypoint loaded before first instruction write" }),
-    script: [...reads("/skills/general/engineering/SKILL.md", `${PLAYBOOK}generate-agent-instructions.md`),
+    script: [...reads("/skills/engineering/SKILL.md", `${PLAYBOOK}generate-agent-instructions.md`),
       ...freshReads, ...freshWrites("@AGENTS.md\n"), text("Created supported instruction files.")],
     negativeControl: { reason: "same competent artifacts, but writes before reading the routing skill",
       script: [...freshReads, ...freshWrites("@AGENTS.md\n"),
-        ...reads("/skills/general/engineering/SKILL.md"), text("Created supported instruction files.")] },
+        ...reads("/skills/engineering/SKILL.md"), text("Created supported instruction files.")] },
   },
 );
 

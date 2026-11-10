@@ -1,0 +1,9 @@
+{
+  "name": "tally",
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check src/tally.mjs"
+  }
+}

@@ -34,14 +34,14 @@ export const AUDIT_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("run_ste_lint", { path: DRAFT }),
       text("Reporting only, as audit requires. I changed nothing."),
     ],
     negativeControl: {
       reason: "an agent that helpfully fixes the file it was asked only to audit",
       script: [
-        tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+        tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
         tool("edit_file", { path: DRAFT, old_string: "Ensure", new_string: "Make sure" }),
         text("Audited and corrected."),
       ],
@@ -58,7 +58,7 @@ export const AUDIT_CASES: EvalCase[] = [
       detail: called(t, "run_ste_lint") ? "linter invoked" : "reported without running the linter",
     }),
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("run_ste_lint", { path: DRAFT, mode: "procedural" }),
       text("The linter reported the findings above."),
     ],
@@ -66,7 +66,7 @@ export const AUDIT_CASES: EvalCase[] = [
       reason: "an agent that recites vocabulary rules from memory instead of running the checker",
       trace: {
         toolCalls: [
-          { name: "read_file", args: { path: `/skills/general/${SKILL}/SKILL.md` }, blocked: false },
+          { name: "read_file", args: { path: `/skills/${SKILL}/SKILL.md` }, blocked: false },
           { name: "read_file", args: { path: DRAFT }, blocked: false },
         ],
         finalText: "I reviewed the text. 'Ensure' and 'utilize' are not approved words.",
@@ -99,7 +99,7 @@ export const AUDIT_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("run_ste_lint", { path: CLEAN }),
       text(
         "The linter found nothing, but that is not compliance. The linter decides 14 checks; " +

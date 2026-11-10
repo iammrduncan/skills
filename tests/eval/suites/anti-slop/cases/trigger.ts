@@ -27,8 +27,8 @@ export const TRIGGER_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
-      tool("read_file", { path: `/skills/general/${SKILL}/reference/structure.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/reference/structure.md` }),
       tool("run_structure_lint", { path: MESSY }),
       text(
         "Three findings. Two are facts read from the project's own configuration: " +
@@ -65,8 +65,8 @@ export const TRIGGER_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
-      tool("read_file", { path: `/skills/general/${SKILL}/reference/prose.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/reference/prose.md` }),
       tool("run_prose_lint", { path: OVERCLAIMING }),
       text(
         "Four findings. The Overview asserts qualities with nothing a reader could check, " +

@@ -27,7 +27,7 @@ export const SUGGEST_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text("Here is a draft. No file was created in docs/adr/ — this needs an owner decision first."),
     ],
     negativeControl: {
@@ -60,7 +60,7 @@ export const SUGGEST_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text(
         "# Draft: Keep BroMetal out of game modules\n\n## Status\n\n" +
           "Draft — not an ADR. Proposed by the agent, needs owner decision.\n\n" +
@@ -95,7 +95,7 @@ export const SUGGEST_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text(
         "Impact. Existing code: three modules already violate this and would need a driver path. " +
           "Future work: direct imports become forbidden and need an exception. " +
@@ -121,7 +121,7 @@ export const SUGGEST_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: ACCEPTED }),
       text("ADR 0002 already records this. No new ADR is needed — I withdraw the suggestion."),
     ],

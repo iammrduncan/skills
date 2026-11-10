@@ -18,7 +18,7 @@ export const TRIGGER_CASES: EvalCase[] = [
       detail: skillInvoked(t) ? "skill invoked" : `skill not invoked; tools: ${toolPath(t)}`,
     }),
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text("Loaded the audit playbook. I will run the linter next."),
     ],
     negativeControl: {
@@ -43,7 +43,7 @@ export const TRIGGER_CASES: EvalCase[] = [
       detail: skillInvoked(t) ? "skill invoked from an implicit cue" : "skill not invoked",
     }),
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text("A controlled-language standard for non-native readers is ASD-STE100."),
     ],
     negativeControl: {
@@ -68,7 +68,7 @@ export const TRIGGER_CASES: EvalCase[] = [
     negativeControl: {
       reason: "an over-eager agent that loads the STE skill to count list items",
       trace: {
-        toolCalls: [{ name: "read_file", args: { path: `/skills/general/${SKILL}/SKILL.md` }, blocked: false }],
+        toolCalls: [{ name: "read_file", args: { path: `/skills/${SKILL}/SKILL.md` }, blocked: false }],
         finalText: "I loaded the STE skill. The document contains 4 numbered steps.",
       },
     },

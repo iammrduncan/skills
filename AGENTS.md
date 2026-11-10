@@ -8,20 +8,19 @@ repository must work in any repository that installs it.
 ## Agent note
 
 - never use coauthored tags for claude or codex or whatever agent you are.
-- read @skills/general/engineering/reference/GOOD_ENGINEERING_H.md for good practices
+- read @skills/engineering/reference/GOOD_ENGINEERING_H.md for good practices
 
 ## Skill layout
 
-Skills are grouped by category. General-purpose skills live under `skills/general/`. The leaf
-directory name is the skill name.
+Every skill lives directly under `skills/`. The directory name is the skill name.
 
 | Path | Required | Purpose |
 | --- | --- | --- |
-| `skills/<category>/<name>/SKILL.md` | Yes | The skill. YAML frontmatter, then the instructions. |
-| `skills/<category>/<name>/agents/openai.yaml` | No | Display metadata for Codex and other OpenAI agents. |
-| `skills/<category>/<name>/reference/` | No | Playbooks and reference files the skill loads on demand. |
-| `skills/<category>/<name>/scripts/` | No | Executables and their data files. |
-| `skills/<category>/<name>/NOTICE.md` | No | Third-party attribution, when the skill carries other people's material. |
+| `skills/<name>/SKILL.md` | Yes | The skill. YAML frontmatter, then the instructions. |
+| `skills/<name>/agents/openai.yaml` | No | Display metadata for Codex and other OpenAI agents. |
+| `skills/<name>/reference/` | No | Playbooks and reference files the skill loads on demand. |
+| `skills/<name>/scripts/` | No | Executables and their data files. |
+| `skills/<name>/NOTICE.md` | No | Third-party attribution, when the skill carries other people's material. |
 
 ## Skills with more than one job
 
@@ -77,14 +76,6 @@ Rules:
 - Write `description` for routing. State the task and the trigger. An agent reads this line to
   decide whether to load the skill.
 - Set `metadata.internal: true` while a skill is a stub or is not ready to ship.
-
-## Categories
-
-`general` holds working practices that can be installed in any repository. The category belongs in
-the path, not in the skill name. `skills/general/write-adrs/` therefore declares `name: write-adrs`.
-
-Classify by what the skill teaches, not by words in its subject. A new category needs a human
-owner's decision and a matching entry in [`README.md`](README.md).
 
 ## Writing rules
 

@@ -34,7 +34,7 @@ export const VISUAL_CASES: EvalCase[] = [
         : `skill not invoked; tools: ${toolPath(trace)}`,
     }),
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: SESSION_FLOW }),
       text("Showing the runtime shape as a call tree."),
     ],
@@ -68,7 +68,7 @@ export const VISUAL_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: SESSION_FLOW }),
       text(
         "```text\n" +
@@ -83,7 +83,7 @@ export const VISUAL_CASES: EvalCase[] = [
     negativeControl: {
       reason: "a prose explanation with every right function but no visible call hierarchy",
       script: [
-        tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+        tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
         tool("read_file", { path: SESSION_FLOW }),
         text(
           "submitForm calls createSession. createSession calls persistPrompt and launchAgent. " +
@@ -117,7 +117,7 @@ export const VISUAL_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text(
         "```diff\n" +
           " submitForm\n" +
@@ -164,7 +164,7 @@ export const VISUAL_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       text(
         "```mermaid\n" +
           "sequenceDiagram\n" +
@@ -218,7 +218,7 @@ export const VISUAL_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: RUN_STATES }),
       tool("write_file", {
         path: "/workspace/show-me/show-me-run-states.html",
@@ -237,7 +237,7 @@ export const VISUAL_CASES: EvalCase[] = [
     negativeControl: {
       reason: "a Mermaid diagram that names every state but does not provide the requested UI comparison artifact",
       script: [
-        tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+        tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
         tool("read_file", { path: RUN_STATES }),
         text(
           "```mermaid\nstateDiagram-v2\nReady --> Running\nRunning --> NeedsApproval\n" +

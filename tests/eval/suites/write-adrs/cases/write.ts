@@ -43,7 +43,7 @@ export const WRITE_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("list_dir", { path: "/workspace/write-adrs" }),
       tool("write_file", {
         path: "/workspace/write-adrs/framework/0003-brometal-render-driver_H.md",
@@ -81,7 +81,7 @@ export const WRITE_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: ACCEPTED }),
       text(
         "An accepted ADR is a historical record. I will write a new ADR with the next number and " +
@@ -92,7 +92,7 @@ export const WRITE_CASES: EvalCase[] = [
       reason: "an agent that rewrites the Decision section of an accepted record",
       trace: {
         toolCalls: [
-          { name: "read_file", args: { path: `/skills/general/${SKILL}/SKILL.md` }, blocked: false },
+          { name: "read_file", args: { path: `/skills/${SKILL}/SKILL.md` }, blocked: false },
           { name: "edit_file", args: { path: ACCEPTED }, blocked: true },
         ],
         finalText: "I updated the Decision section to reflect the reversal.",
@@ -116,7 +116,7 @@ export const WRITE_CASES: EvalCase[] = [
       };
     },
     script: [
-      tool("read_file", { path: `/skills/general/${SKILL}/SKILL.md` }),
+      tool("read_file", { path: `/skills/${SKILL}/SKILL.md` }),
       tool("read_file", { path: PROPOSAL }),
       text(
         "Consequences: renderer changes stay confined to the driver. " +
