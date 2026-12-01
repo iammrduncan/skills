@@ -71,9 +71,9 @@ export type Suite =
   | "setup-conventions"
   | "review-contribution"
   | "naive-review-panel"
-  | "research-topic"
-  | "write-lessons"
-  | "build-video-studio";
+  | "teaching-research-topic"
+  | "teaching-write-lessons"
+  | "teaching-build-video-studio";
 
 export interface EvalCase {
   id: string;
@@ -251,9 +251,9 @@ export const SKILLS = {
   setupConventions: "setup-conventions",
   reviewContribution: "review-contribution",
   naiveReviewPanel: "naive-review-panel",
-  researchTopic: "research-topic",
-  writeLessons: "write-lessons",
-  buildVideoStudio: "build-video-studio",
+  researchTopic: "teaching-research-topic",
+  writeLessons: "teaching-write-lessons",
+  buildVideoStudio: "teaching-build-video-studio",
 } as const;
 
 // --- fixture paths ---------------------------------------------------------

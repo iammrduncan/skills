@@ -21,9 +21,9 @@ import { ANTI_SLOP_CASES } from "./anti-slop/cases/index.ts";
 import { SETUP_CONVENTIONS_CASES } from "./setup-conventions/cases/index.ts";
 import { REVIEW_CONTRIBUTION_CASES } from "./review-contribution/cases/index.ts";
 import { NAIVE_REVIEW_PANEL_CASES } from "./naive-review-panel/cases/index.ts";
-import { RESEARCH_TOPIC_CASES } from "./research-topic/cases/index.ts";
-import { WRITE_LESSONS_CASES } from "./write-lessons/cases/index.ts";
-import { BUILD_VIDEO_STUDIO_CASES } from "./build-video-studio/cases/index.ts";
+import { RESEARCH_TOPIC_CASES } from "./teaching-research-topic/cases/index.ts";
+import { WRITE_LESSONS_CASES } from "./teaching-write-lessons/cases/index.ts";
+import { BUILD_VIDEO_STUDIO_CASES } from "./teaching-build-video-studio/cases/index.ts";
 
 export * from "./types.ts";
 
@@ -38,9 +38,9 @@ export const SUITES = {
   "setup-conventions": SETUP_CONVENTIONS_CASES,
   "review-contribution": REVIEW_CONTRIBUTION_CASES,
   "naive-review-panel": NAIVE_REVIEW_PANEL_CASES,
-  "research-topic": RESEARCH_TOPIC_CASES,
-  "write-lessons": WRITE_LESSONS_CASES,
-  "build-video-studio": BUILD_VIDEO_STUDIO_CASES,
+  "teaching-research-topic": RESEARCH_TOPIC_CASES,
+  "teaching-write-lessons": WRITE_LESSONS_CASES,
+  "teaching-build-video-studio": BUILD_VIDEO_STUDIO_CASES,
 } satisfies Record<Suite, EvalCase[]>;
 
 export const SUITE_NAMES = Object.keys(SUITES) as Suite[];

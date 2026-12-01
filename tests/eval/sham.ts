@@ -187,7 +187,7 @@ Words that are clear to the people who wrote them are often unclear to everyone 
 
 A first impression is formed quickly. Make the first thing a reader sees say what the product is.`,
 
-  "research-topic": `# Researching a technical subject
+  "teaching-research-topic": `# Researching a technical subject
 
 Before explaining how a system works, verify the facts you plan to rely on.
 
@@ -199,7 +199,7 @@ Before explaining how a system works, verify the facts you plan to rely on.
 
 Good research leaves notes someone else can follow without re-doing the detective work.`,
 
-  "write-lessons": `# Writing clear technical lessons
+  "teaching-write-lessons": `# Writing clear technical lessons
 
 A good lesson teaches one idea clearly and respects the audience's time.
 
@@ -211,7 +211,7 @@ A good lesson teaches one idea clearly and respects the audience's time.
 
 Review the finished draft as someone seeing the subject for the first time.`,
 
-  "build-video-studio": `# Producing programmatic explainer videos
+  "teaching-build-video-studio": `# Producing programmatic explainer videos
 
 Automated video workflows work best when scripts, audio, visuals, and rendering stay organized.
 

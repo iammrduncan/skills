@@ -231,22 +231,22 @@ export function buildTools(
   const runClaimLint = skillChecker(
     "run_claim_lint",
     "Run Claim Ledger Checker",
-    "/skills/research-topic/scripts/claim_lint.mjs",
-    "Run the research-topic claim ledger checker over a research packet and return its findings verbatim. It checks framing question, claim-kind taxonomy, placeholders, provenance, source pinning, definitions, and failure counterexamples.",
+    "/skills/teaching-research-topic/scripts/claim_lint.mjs",
+    "Run the teaching-research-topic claim ledger checker over a research packet and return its findings verbatim. It checks framing question, claim-kind taxonomy, placeholders, provenance, source pinning, definitions, and failure counterexamples.",
   );
 
   const runLessonLint = skillChecker(
     "run_lesson_lint",
     "Run Lesson Script Checker",
-    "/skills/write-lessons/scripts/lesson_lint.mjs",
-    "Run the write-lessons script checker over a lesson script and return its findings verbatim. It checks framing question, semantic slugs, spoken-code/number hygiene, dialogue balance, pacing length, cross-lane leaks, and screen JSON.",
+    "/skills/teaching-write-lessons/scripts/lesson_lint.mjs",
+    "Run the teaching-write-lessons script checker over a lesson script and return its findings verbatim. It checks framing question, semantic slugs, spoken-code/number hygiene, dialogue balance, pacing length, cross-lane leaks, and screen JSON.",
   );
 
   const runCueAudit = skillChecker(
     "run_cue_audit",
     "Run Cue & Timing Auditor",
-    "/skills/build-video-studio/scripts/cue_audit.mjs",
-    "Run the build-video-studio cue and timing auditor over a unit directory or timing/cue file and return its findings verbatim. It checks timing JSON integrity, variant-key parity, monotonic word timestamps, cue resolution, lexicon confirmations, and semantic slugs.",
+    "/skills/teaching-build-video-studio/scripts/cue_audit.mjs",
+    "Run the teaching-build-video-studio cue and timing auditor over a unit directory or timing/cue file and return its findings verbatim. It checks timing JSON integrity, variant-key parity, monotonic word timestamps, cue resolution, lexicon confirmations, and semantic slugs.",
   );
 
   // Real implementations, scoped to /workspace. The container is the boundary,

@@ -26,23 +26,23 @@ version, not a patch.
   on fresh model readers who each see only what a stranger would. It is a direct copy of fxbot's
   `naive-panel`: only the name differs.
 - Eval suites for the three skills, eleven cases, each with a negative control.
-- **`research-topic`** grounds technical explainers, lessons, articles, and videos in real runs,
+- **`teaching-research-topic`** grounds technical explainers, lessons, articles, and videos in real runs,
   pinned primary sources, and a nine-kind claim ledger before drafting. `audit` (default on a bare
   target) runs the bundled zero-install `claim_lint.mjs` checker without modifying files; `plan`
   scopes the framing question, stakes, experiments, and approval gates; `build` assembles a durable
   self-contained research packet.
-- **`write-lessons`** outlines, drafts, audits, and cold-reviews modular from-zero technical lessons
+- **`teaching-write-lessons`** outlines, drafts, audits, and cold-reviews modular from-zero technical lessons
   and spoken video scripts without brand lock-in. Enforces one framing question, a pilot-first intro
   gate, semantic lesson slugs, spoken-number hygiene, balanced solo or two-host dialogue, and
   veto-scored cold reviews. Ships the zero-install `lesson_lint.mjs` checker.
-- **`build-video-studio`** scaffolds, audits, voices, animates, and renders repeatable programmatic
+- **`teaching-build-video-studio`** scaffolds, audits, voices, animates, and renders repeatable programmatic
   explainer videos using the user's own `brand.json` and declarative `styles/registry.json`
   portfolio. Covers dry-run diff-cached TTS with `.attempt` double-spend guards, word-timestamp cue
   sync (`cue_audit.mjs`), shared unit visual kits, stills plus critic QA gates, 2D and sharded
   multi-browser 3D WebGL/WebCodecs BT.709 pipelines, chaptered `-16 LUFS` master stitching, and
   local RFC 7233 byte-range preview hosting.
-- Unit tests and containerized eval suites for `research-topic`, `write-lessons`, and
-  `build-video-studio` (16 eval cases with negative controls, sham-arm entries, and sandboxed
+- Unit tests and containerized eval suites for `teaching-research-topic`, `teaching-write-lessons`, and
+  `teaching-build-video-studio` (16 eval cases with negative controls, sham-arm entries, and sandboxed
   checker tools).
 
 ### Changed
