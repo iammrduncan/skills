@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Lessons"
+  short_description: "Outline, draft, audit, and cold-review technical explainer lessons from zero"
+  default_prompt: "Use $write-lessons audit to check this lesson script for framing stakes, spoken naturalness, and dialogue balance."

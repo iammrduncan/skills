@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Video Studio"
+  short_description: "Scaffold, audit, voice, animate, and render repeatable programmatic explainer videos"
+  default_prompt: "Use $build-video-studio audit to check this video studio unit's timings, cues, and QA readiness."

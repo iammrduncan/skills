@@ -186,6 +186,42 @@ Words that are clear to the people who wrote them are often unclear to everyone 
 - Check the result with real people when it matters.
 
 A first impression is formed quickly. Make the first thing a reader sees say what the product is.`,
+
+  "research-topic": `# Researching a technical subject
+
+Before explaining how a system works, verify the facts you plan to rely on.
+
+- Start from the question the reader actually wants answered.
+- Check primary documentation and run small examples yourself rather than relying on memory.
+- Keep notes on where each figure came from and what conditions produced it.
+- Separate what you observed from what you read or inferred.
+- Test at least one edge case or failure mode so the explanation stays honest.
+
+Good research leaves notes someone else can follow without re-doing the detective work.`,
+
+  "write-lessons": `# Writing clear technical lessons
+
+A good lesson teaches one idea clearly and respects the audience's time.
+
+- Decide who the lesson is for and what they should understand at the end.
+- Open with why the topic matters before diving into mechanics.
+- Introduce specialized terms when the learner needs them, in plain words.
+- Work through a concrete example before moving to complex real-world cases.
+- Read spoken lines aloud to make sure they sound natural.
+
+Review the finished draft as someone seeing the subject for the first time.`,
+
+  "build-video-studio": `# Producing programmatic explainer videos
+
+Automated video workflows work best when scripts, audio, visuals, and rendering stay organized.
+
+- Keep scripts, generated audio, scenes, and rendered exports in predictable directories.
+- Cache expensive voice and render steps so small edits do not force full rebuilds.
+- Keep visual elements aligned with the narration and check key frames before long renders.
+- Use consistent resolution, frame rate, color settings, and audio loudness across clips.
+- Test the rendered output end to end before sharing or publishing it.
+
+Choose a visual style and voice setup that fits your own brand and audience.`,
 };
 
 /** Frontmatter block, verbatim, including the delimiters. */

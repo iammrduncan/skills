@@ -201,6 +201,54 @@ export function buildTools(
     "Run the anti-slop structure checker over a repository root and return its findings. It decides uncollected tests, orphan scripts, and directory shape, and prints any rule it could not check. It must not be answered from memory.",
   );
 
+  /** Run a deterministic skill checker script and return its findings verbatim. */
+  const skillChecker = (
+    name: string,
+    label: string,
+    scriptPath: string,
+    description: string,
+  ): AgentTool<typeof PathOnlySchema> => ({
+    name,
+    label,
+    description,
+    parameters: PathOnlySchema,
+    execute: async (_id, params) => {
+      record({ name, args: { path: params.path }, blocked: false });
+      const resolved = assertReadable(params.path);
+      const result = spawnSync(
+        process.execPath,
+        [scriptPath, "--fail-on", "never", resolved],
+        { encoding: "utf-8", timeout: 30_000 },
+      );
+      const text = [result.stdout, result.stderr].filter(Boolean).join("\n").trim();
+      return {
+        content: [{ type: "text", text: text || "(no findings)" }],
+        details: { path: resolved, status: result.status },
+      };
+    },
+  });
+
+  const runClaimLint = skillChecker(
+    "run_claim_lint",
+    "Run Claim Ledger Checker",
+    "/skills/research-topic/scripts/claim_lint.mjs",
+    "Run the research-topic claim ledger checker over a research packet and return its findings verbatim. It checks framing question, claim-kind taxonomy, placeholders, provenance, source pinning, definitions, and failure counterexamples.",
+  );
+
+  const runLessonLint = skillChecker(
+    "run_lesson_lint",
+    "Run Lesson Script Checker",
+    "/skills/write-lessons/scripts/lesson_lint.mjs",
+    "Run the write-lessons script checker over a lesson script and return its findings verbatim. It checks framing question, semantic slugs, spoken-code/number hygiene, dialogue balance, pacing length, cross-lane leaks, and screen JSON.",
+  );
+
+  const runCueAudit = skillChecker(
+    "run_cue_audit",
+    "Run Cue & Timing Auditor",
+    "/skills/build-video-studio/scripts/cue_audit.mjs",
+    "Run the build-video-studio cue and timing auditor over a unit directory or timing/cue file and return its findings verbatim. It checks timing JSON integrity, variant-key parity, monotonic word timestamps, cue resolution, lexicon confirmations, and semantic slugs.",
+  );
+
   // Real implementations, scoped to /workspace. The container is the boundary,
   // so a writable scratch inside it lets a case assert on what the agent DID
   // rather than on what it said it would do. Writes outside /workspace throw,
@@ -252,5 +300,17 @@ export function buildTools(
     },
   };
 
-  return [readFile, listDir, runSteLint, runProseLint, runStructureLint, editFile, writeFile, moveFile] as AgentTool[];
+  return [
+    readFile,
+    listDir,
+    runSteLint,
+    runProseLint,
+    runStructureLint,
+    runClaimLint,
+    runLessonLint,
+    runCueAudit,
+    editFile,
+    writeFile,
+    moveFile,
+  ] as AgentTool[];
 }

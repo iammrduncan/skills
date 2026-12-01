@@ -1,0 +1,25 @@
+{
+  "variant": "demo-intro",
+  "title": "Hash ring routing intro",
+  "duration": 5.2,
+  "lines": [
+    {
+      "who": "narrator",
+      "text": "The API routes each key around the ring.",
+      "start": 0.5,
+      "end": 3.45,
+      "words": [
+        [0.50, 0.70],
+        [0.72, 0.90],
+        [0.91, 1.08],
+        [1.09, 1.28],
+        [1.32, 1.75],
+        [1.78, 2.02],
+        [2.05, 2.35],
+        [2.38, 2.74],
+        [2.76, 2.92],
+        [2.95, 3.45]
+      ]
+    }
+  ]
+}

@@ -45,6 +45,9 @@ npx skills use iammrduncan/skills@write-adrs | claude
 | [`setup-conventions`](skills/setup-conventions/) | Ready | Set a repository up to plan, record and release work one way: an `AGENTS.md` map, `CONVENTIONS.md`, a research directive, phase docs, a changelog, release notes, a docs map and `CONTRIBUTING.md`. |
 | [`review-contribution`](skills/review-contribution/) | Ready | Take in an outside contributor's pull request: audit it, build the project's own implementation, credit the contributor as co-author, and draft the comment that tells them what shipped. |
 | [`naive-review-panel`](skills/naive-review-panel/) | Ready | Test what a headline, link preview or first screen makes people think, on fresh model readers who each see only what a stranger would. |
+| [`research-topic`](skills/research-topic/) | Ready | Build and audit evidence-first technical research packets backed by real runs, pinned primary sources, and a typed claim ledger. Ships a Node-only claim checker. |
+| [`write-lessons`](skills/write-lessons/) | Ready | Outline, draft, audit, and cold-review from-zero technical lessons and video scripts with pilot-first gating, natural spoken lines, and dialogue-balance checks. Ships a Node-only script linter. |
+| [`build-video-studio`](skills/build-video-studio/) | Ready | Scaffold, audit, voice, animate, and render repeatable programmatic explainer videos in your own brand and style portfolio with word-synced cues, visual QA gates, chaptered master stitching, and local range-served review. Ships a Node-only cue auditor. |
 
 Stub skills contain frontmatter only. They are placeholders and do not yet give an agent useful
 instructions.
@@ -71,6 +74,9 @@ table; each command has its own playbook under `reference/`.
 | `wait-what` | *(bare)*, `init` |
 | `setup-conventions` | `audit`, `apply` |
 | `review-contribution` | `audit`, `implement`, `respond` |
+| `research-topic` | `audit`, `plan`, `build` |
+| `write-lessons` | `audit`, `outline`, `draft`, `review` |
+| `build-video-studio` | `audit`, `init`, `voice`, `animate`, `render` |
 
 ## Repository layout
 

@@ -1,0 +1,22 @@
+{
+  "variant": "demo-outro",
+  "title": "Hash ring routing intro",
+  "duration": 5.2,
+  "lines": [
+    {
+      "who": "narrator",
+      "text": "A hash ring routes every request cleanly.",
+      "start": 0.6,
+      "end": 3.4,
+      "words": [
+        [0.60, 0.75],
+        [0.78, 1.12],
+        [1.15, 1.50],
+        [1.54, 1.95],
+        [1.98, 2.30],
+        [2.34, 2.82],
+        [2.86, 3.40]
+      ]
+    }
+  ]
+}

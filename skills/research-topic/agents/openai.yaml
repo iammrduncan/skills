@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Topic"
+  short_description: "Plan, build, and audit evidence-first technical research packets"
+  default_prompt: "Use $research-topic audit to check this research packet for provenance, claim honesty, and missing counterexamples."
