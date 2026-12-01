@@ -22,8 +22,8 @@ Brand belongs to the owner, never this skill. Ask the user for any missing choic
 3. **Typography:** display font, body font, and monospace font names or local font paths.
 4. **Host format:** solo narrator, multi-host dialogue, or faceless diagram-only presentation.
 5. **HUD framing:** structured bottom caption band for 2D vector explainers, full-bleed floating captions for 3D dioramas, or both.
-6. **TTS provider:** cloud API with word/character timestamps (such as ElevenLabs or OpenAI TTS) or local open-source TTS (such as Kokoro or Piper paired with forced alignment).
-7. **Initial visual style(s):** choose one default style (for example `vector-2d` with Remotion/React SVG, `diorama-3d` with Three.js + Playwright WebCodecs, `cutaway-isometric`, or custom) and any optional secondary styles.
+6. **TTS provider:** cloud API with word/character timestamps (such as ElevenLabs or OpenAI TTS) or local open-source TTS (such as Kokoro or Piper paired with forced alignment). See [references.md](references.md).
+7. **Initial visual style(s):** choose one default style and any optional secondary styles (see [references.md](references.md) for proven open-source engines and MIT style kits such as Remotion, `xikhar/papercraft`, and `wheresryan22/anatomy`, and [motion-and-characters.md](motion-and-characters.md) for character rig and visual craft patterns).
 
 ### 3. Write the studio layout
 

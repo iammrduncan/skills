@@ -21,7 +21,7 @@ styles/
     └── BRIEF.md
 ```
 
-The names `vector-2d`, `diorama-3d`, and `cutaway-isometric` are generic examples. Define whatever style IDs, aesthetics, and render engines match the owner's brand.
+The names `vector-2d`, `diorama-3d`, and `cutaway-isometric` are generic examples. Define whatever style IDs, aesthetics, and render engines match the owner's brand. See [references.md](references.md) for proven open-source engines and MIT style kits (such as Remotion, `xikhar/papercraft`, and `wheresryan22/anatomy`) you can pin and adapt to `brand.json`.
 
 ## Shared output contract across every style
 

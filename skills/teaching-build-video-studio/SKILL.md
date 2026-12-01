@@ -55,6 +55,8 @@ Routing:
 
 | File | What it is |
 | --- | --- |
+| [reference/motion-and-characters.md](reference/motion-and-characters.md) | Pure-function timing, 2D SVG & 3D layered character rigs, 2D/isometric/3D diorama craft, and visual critic checklist |
+| [reference/references.md](reference/references.md) | Curated open-source engines and style kits (Remotion, `xikhar/papercraft`, `wheresryan22/anatomy`, Three.js/Playwright, FFmpeg, TTS, Tailscale Serve) with pin-by-SHA & BYO-brand rules |
 | [reference/styles-portfolio.md](reference/styles-portfolio.md) | Declarative `styles/registry.json` routing, hybrid `In code` fallback, and pinned upstream kits |
 | [reference/templates.md](reference/templates.md) | Brand-agnostic starter JSON schemas for config, brand, styles, lexicon, timing, and cues |
 | `scripts/cue_audit.mjs` | Deterministic timing, cue, and lexicon checker. Node 18+ stdlib only |

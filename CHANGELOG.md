@@ -38,9 +38,11 @@ version, not a patch.
 - **`teaching-build-video-studio`** scaffolds, audits, voices, animates, and renders repeatable programmatic
   explainer videos using the user's own `brand.json` and declarative `styles/registry.json`
   portfolio. Covers dry-run diff-cached TTS with `.attempt` double-spend guards, word-timestamp cue
-  sync (`cue_audit.mjs`), shared unit visual kits, stills plus critic QA gates, 2D and sharded
-  multi-browser 3D WebGL/WebCodecs BT.709 pipelines, chaptered `-16 LUFS` master stitching, and
-  local RFC 7233 byte-range preview hosting.
+  sync (`cue_audit.mjs`), shared unit visual kits, 2D SVG and 3D layered character-rig/motion craft
+  (`motion-and-characters.md`), curated open-source engine and MIT style-kit references
+  (`references.md`, including Remotion, `xikhar/papercraft`, and `wheresryan22/anatomy`), stills
+  plus critic QA gates, 2D and sharded multi-browser 3D WebGL/WebCodecs BT.709 pipelines, chaptered
+  `-16 LUFS` master stitching, and local RFC 7233 byte-range preview hosting.
 - Unit tests and containerized eval suites for `teaching-research-topic`, `teaching-write-lessons`, and
   `teaching-build-video-studio` (16 eval cases with negative controls, sham-arm entries, and sandboxed
   checker tools).

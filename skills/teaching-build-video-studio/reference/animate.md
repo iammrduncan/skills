@@ -4,6 +4,8 @@
 
 Direct modular 1.5 to 2.5 minute scenes in the unit's registered visual style, synced to spoken word timings and gated by still inspection and an independent visual critic before full video encoding.
 
+Before writing character rigs, motion primitives, or 2D/isometric/3D scenes, read [motion-and-characters.md](motion-and-characters.md) for animation craft, speech-driven puppet sync, visual storytelling idioms, and the visual critic defect checklist. Consult [references.md](references.md) for proven open-source render engines and style kits.
+
 ## Procedure
 
 ### 1. Resolve the unit's visual style and brand tokens
@@ -61,7 +63,7 @@ Never jump directly from authoring scene code to full MP4 video encoding.
    - Diagrams colliding with the caption zone or viewport edge.
    - Empty or blank frames caused by late reveal cues or unloaded fonts.
    - Palette or typography drift from `brand.json`.
-3. **Run an independent visual critic pass.** Hand the rendered PNG stills and lesson timing text to a separate reviewer (a fresh subagent or human reviewer who did not write the scene code). Ask the critic to reject any frame with visual overlap, poor contrast, confusing visual hierarchy, or mismatch against what the narrator says at that timestamp.
+3. **Run an independent visual critic pass.** Hand the rendered PNG stills and lesson timing text to a separate reviewer (a fresh subagent or human reviewer who did not write the scene code). Ask the critic to audit every still against the defect checklist in [motion-and-characters.md](motion-and-characters.md) (early flat spoilers, smoke/particles blocking numbers, edge-clipped signs, HUD collisions, truncated term cards, slides-in-3D sparsity, and narration/label mismatch).
 4. Fix every reported defect, re-run `cue_audit.mjs` if cues changed, and re-capture the affected stills until the critic clears every scene.
 
 ### 6. Verification
